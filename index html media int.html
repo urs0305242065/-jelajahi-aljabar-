@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Media pembelajaran interaktif Bentuk Aljabar untuk SMP">
+<title>Jelajah Aljabar | Media Pembelajaran SMP</title>
+<style>
+:root{--navy:#17324d;--blue:#2563eb;--teal:#0f9d91;--yellow:#ffd166;--ink:#243447;--muted:#64748b;--paper:#f5f8fc;--white:#fff;--line:#dbe5ef;--pink:#fce7f3;--green:#dcfce7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#17324d,#2563eb);color:white;padding:25px 18px 22px}
+.head{max-width:1050px;margin:auto}.tag{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;border-radius:99px;padding:5px 11px;font-size:.8rem}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:12px 0 5px}header p{margin:0;color:#e6efff}
+.wrap{max-width:1050px;margin:20px auto;padding:0 15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 1px 12px;position:sticky;top:0;background:var(--paper);z-index:5}
+.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 14px;white-space:nowrap;font-weight:700;color:var(--navy);cursor:pointer}
+.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,4vw,28px);box-shadow:0 8px 24px #17324d0a;margin-bottom:24px}
+.panel.active{display:block}.eyebrow{color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+h2{color:var(--navy);margin:4px 0 10px;font-size:1.55rem}h3{color:var(--navy);margin:12px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fbfdff}
+.expression{font-size:clamp(2rem,7vw,3.2rem);font-weight:850;text-align:center;letter-spacing:.03em;color:var(--navy);background:#eef4ff;border-radius:16px;padding:22px 8px;margin:15px 0}
+.term{border:0;border-radius:10px;padding:8px 11px;margin:4px;background:#dbeafe;color:#17324d;font-size:1.05rem;font-weight:800;cursor:pointer}
+.term:hover,.term:focus{outline:3px solid #93c5fd}.term-info{min-height:85px;background:#f0fdfa;border-left:4px solid var(--teal);border-radius:10px;padding:13px;margin-top:10px}
+.note{background:#fff8e5;border:1px solid #f6df9c;padding:12px 14px;border-radius:12px;margin:14px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:15px 0}
+label{font-weight:700;display:block;margin-bottom:5px}input[type=range]{width:100%;accent-color:var(--blue)}.value{font-weight:800;color:var(--blue)}
+.equation{font-size:clamp(1.35rem,4vw,2rem);font-weight:850;text-align:center;padding:15px;background:#f1f5f9;border-radius:12px;margin:12px 0}
+.good{color:#087443}.bad{color:#b42318}
+button.primary,.next{border:0;border-radius:11px;background:var(--blue);color:white;font-weight:800;padding:11px 16px;cursor:pointer}
+button.secondary{border:1px solid var(--line);border-radius:11px;background:white;color:var(--navy);font-weight:700;padding:10px 14px;cursor:pointer}
+.area-wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;background:#f8fafc;border-radius:14px;padding:18px}
+.rect{height:130px;display:flex;min-width:190px;max-width:100%;border:3px solid var(--navy);border-radius:5px;overflow:hidden}
+.part{display:flex;align-items:center;justify-content:center;font-weight:850;color:#17324d;font-size:1.1rem}
+.part.one{background:#bfdbfe;flex:1}.part.two{background:#fde68a;flex:1}
+.quiz-q{font-weight:800;font-size:1.08rem;margin:12px 0}
+.option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.option.selected{border:2px solid var(--blue);background:#eff6ff}.option.correct{border:2px solid #16a34a;background:#f0fdf4}.option.wrong{border:2px solid #dc2626;background:#fef2f2}
+.feedback{padding:12px;border-radius:10px;background:#f1f5f9;margin:12px 0;min-height:48px}
+.progress{height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);width:0}
+footer{text-align:center;color:var(--muted);padding:25px 15px;font-size:.9rem}
+@media(max-width:560px){.panel{border-radius:14px}.rect{height:105px;min-width:160px}.tabs{margin:0 -2px}}
+</style>
+</head>
+<body>
+<header><div class="head"><span class="tag">MEDIA PEMBELAJARAN MATEMATIKA • SMP</span><h1>📐 Jelajah Bentuk Aljabar</h1><p>Amati, ubah nilai, uji, dan buktikan konsep aljabar melalui aktivitas interaktif.</p></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Navigasi materi">
+<button class="tab active" data-tab="1">1. Kenali Aljabar</button>
+<button class="tab" data-tab="2">2. Suku Sejenis</button>
+<button class="tab" data-tab="3">3. Distributif</button>
+<button class="tab" data-tab="4">4. Latihan</button>
+<button class="tab" data-tab="5">5. Kesimpulan</button>
+</nav>
+<section class="panel active" id="p1">
+<div class="eyebrow">Bagian 1 • Mengenal konsep</div><h2>Apa saja unsur bentuk aljabar?</h2>
+<p>Bentuk aljabar adalah bentuk matematika yang memuat angka, variabel, dan operasi hitung. Perhatikan contoh berikut.</p>
+<div class="expression">3x² + 5x − 7</div>
+<p><b>Ketuk setiap suku</b> untuk mengenali unsur-unsurnya.</p>
+<div style="text-align:center">
+<button class="term" data-info="3x²">3x²</button><button class="term" data-info="5x">+ 5x</button><button class="term" data-info="−7">− 7</button>
+</div>
+<div class="term-info" id="termInfo" aria-live="polite">Pilih salah satu suku di atas. Penjelasan akan muncul di sini.</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><b>Variabel</b><p>Huruf yang mewakili suatu bilangan, misalnya x.</p></div>
+<div class="card"><b>Koefisien</b><p>Angka yang mengalikan variabel. Pada 5x, koefisiennya 5.</p></div>
+<div class="card"><b>Konstanta</b><p>Bilangan yang tidak memuat variabel, misalnya −7.</p></div>
+<div class="card"><b>Suku</b><p>Bagian bentuk aljabar yang dipisahkan oleh tanda tambah atau kurang.</p></div>
+</div>
+<div class="note"><b>Ingat:</b> suku sejenis memiliki variabel dan pangkat variabel yang sama. Contohnya 3x dan 5x.</div>
+</section>
+<section class="panel" id="p2">
+<div class="eyebrow">Bagian 2 • Eksplorasi dan pembuktian</div><h2>Mengapa suku sejenis dapat dijumlahkan?</h2>
+<p>Klaim yang akan kita uji: <b>ax + bx = (a + b)x</b>. Ubah nilai a, b, dan x. Amati apakah kedua ruas menghasilkan nilai yang sama.</p>
+<div class="controls">
+<div><label for="a">Nilai a: <span class="value" id="av">2</span></label><input id="a" type="range" min="-5" max="8" value="2"></div>
+<div><label for="b">Nilai b: <span class="value" id="bv">3</span></label><input id="b" type="range" min="-5" max="8" value="3"></div>
+<div><label for="x">Nilai x: <span class="value" id="xv">4</span></label><input id="x" type="range" min="-5" max="8" value="4"></div>
+</div>
+<div class="grid">
+<div class="card"><b>Ruas kiri</b><div class="equation" id="leftExpr">2(4) + 3(4)</div><div class="equation" id="leftVal">20</div></div>
+<div class="card"><b>Ruas kanan</b><div class="equation" id="rightExpr">(2 + 3)(4)</div><div class="equation" id="rightVal">20</div></div>
+</div>
+<div class="feedback" id="proofFeedback" aria-live="polite">Kedua ruas bernilai sama. Coba ubah slider untuk menguji nilai lainnya.</div>
+<div class="note"><b>Mengapa?</b> ax berarti a kelompok x, sedangkan bx berarti b kelompok x. Jika kelompok sejenis digabung, jumlahnya menjadi (a + b) kelompok x.</div>
+</section>
+<section class="panel" id="p3">
+<div class="eyebrow">Bagian 3 • Model visual</div><h2>Membuktikan sifat distributif</h2>
+<p>Klaim: <b>a(x + b) = ax + ab</b>. Bayangkan sebuah persegi panjang dengan tinggi a dan lebar (x + b). Luas seluruhnya sama dengan jumlah luas dua bagian.</p>
+<div class="controls">
+<div><label for="da">Tinggi a: <span class="value" id="dav">3</span></label><input id="da" type="range" min="1" max="8" value="3"></div>
+<div><label for="dx">Lebar x: <span class="value" id="dxv">4</span></label><input id="dx" type="range" min="1" max="8" value="4"></div>
+<div><label for="db">Lebar b: <span class="value" id="dbv">2</span></label><input id="db" type="range" min="1" max="8" value="2"></div>
+</div>
+<div class="area-wrap">
+<div style="text-align:center"><b>Seluruh persegi panjang</b><div class="rect" id="wholeRect"><div class="part one">ax</div><div class="part two">ab</div></div><small id="wholeLabel">tinggi 3 • lebar 6</small></div>
+<div style="font-size:1.8rem;font-weight:900">=</div>
+<div class="card" style="text-align:center"><b>Jumlah luas bagian</b><div class="equation" id="areaParts">12 + 6 = 18</div><small>Luas bagian kiri + luas bagian kanan</small></div>
+</div>
+<div class="equation" id="distEquation">3(4 + 2) = 3×4 + 3×2</div>
+<div class="feedback good" id="distFeedback" aria-live="polite">Luas total sama dengan jumlah luas kedua bagian.</div>
+<div class="note">Model luas membantu kita melihat bahwa faktor a harus dikalikan ke setiap suku di dalam kurung.</div>
+<h3>Uji pernyataan yang keliru</h3>
+<p>Apakah 2(x + 3) sama dengan 2x + 3? Masukkan nilai x.</p>
+<div class="controls"><div><label for="wrongX">Nilai x: <span class="value" id="wrongXV">4</span></label><input id="wrongX" type="range" min="0" max="10" value="4"></div></div>
+<div class="grid"><div class="card"><b>2(x + 3)</b><div class="equation" id="wrongLeft">14</div></div><div class="card"><b>2x + 3</b><div class="equation" id="wrongRight">11</div></div></div>
+<div class="feedback" id="wrongFeedback">Hasilnya berbeda, jadi pernyataan tersebut salah.</div>
+</section>
+<section class="panel" id="p4">
+<div class="eyebrow">Bagian 4 • Evaluasi pemahaman</div><h2>Uji pemahamanmu!</h2><p>Jawab lima pertanyaan berikut. Pilih satu jawaban, lalu tekan tombol periksa.</p>
+<div class="progress"><span id="progressBar"></span></div><p id="qCount">Soal 1 dari 5</p>
+<div class="quiz-q" id="question"></div><div id="options"></div>
+<div class="feedback" id="quizFeedback" aria-live="polite">Pilih jawaban terlebih dahulu.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="checkBtn">Periksa jawaban</button><button class="secondary" id="nextBtn" disabled>Soal berikutnya →</button></div>
+<div id="finalScore" class="note" hidden></div>
+</section>
+<section class="panel" id="p5">
+<div class="eyebrow">Bagian 5 • Refleksi</div><h2>Apa yang sudah kita pelajari?</h2>
+<div class="grid">
+<div class="card"><h3>1. Unsur aljabar</h3><p>Bentuk aljabar tersusun dari variabel, koefisien, konstanta, dan suku.</p></div>
+<div class="card"><h3>2. Suku sejenis</h3><p>Koefisien suku sejenis dapat dijumlahkan: ax + bx = (a + b)x.</p></div>
+<div class="card"><h3>3. Sifat distributif</h3><p>Faktor di luar kurung dikalikan ke setiap suku: a(x + b) = ax + ab.</p></div>
+</div>
+<div class="note"><b>Kesimpulan penting:</b> satu contoh yang cocok belum cukup untuk membuktikan suatu pernyataan berlaku untuk semua nilai. Namun, satu contoh yang tidak cocok cukup untuk menunjukkan bahwa pernyataan tersebut salah.</div>
+<h3>Refleksi diri</h3><p>Setelah belajar, apakah kamu dapat menjelaskan mengapa sifat distributif berlaku?</p>
+<button class="secondary" onclick="alert('Bagus! Coba jelaskan dengan kata-katamu sendiri: faktor di luar kurung mengalikan setiap suku di dalam kurung.')">Saya sudah paham</button>
+<button class="secondary" onclick="alert('Silakan kembali ke bagian 3 dan ubah nilai a, x, serta b untuk mengamati luasnya.')">Saya ingin mengulang</button>
+</section>
+</main>
+<footer>Jelajah Aljabar • Media pembelajaran interaktif untuk SMP<br>Belajar dengan mencoba, mengamati, dan menjelaskan.</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], panels=[...document.querySelectorAll('.panel')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(x=>x.classList.remove('active'));t.classList.add('active');document.getElementById('p'+t.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));
+const explanations={
+'3x²':'Suku 3x² memiliki koefisien 3, variabel x, dan pangkat 2. Karena memuat variabel, suku ini bukan konstanta.',
+'5x':'Suku 5x memiliki koefisien 5 dan variabel x berpangkat 1.',
+'−7':'Suku −7 adalah konstanta karena tidak memiliki variabel.'
+};
+document.querySelectorAll('.term').forEach(b=>b.addEventListener('click',()=>{document.getElementById('termInfo').textContent=explanations[b.dataset.info]}));
+function val(id){return Number(document.getElementById(id).value)}
+function updateProof(){let a=val('a'),b=val('b'),x=val('x'),l=a*x+b*x,r=(a+b)*x;[['av',a],['bv',b],['xv',x]].forEach(([id,v])=>document.getElementById(id).textContent=v);document.getElementById('leftExpr').textContent=`${a}(${x}) + ${b}(${x})`;document.getElementById('rightExpr').textContent=`(${a} + ${b})(${x})`;document.getElementById('leftVal').textContent=l;document.getElementById('rightVal').textContent=r;document.getElementById('proofFeedback').innerHTML=l===r?'<b class="good">Sama!</b> Kedua ruas bernilai '+l+'. Untuk nilai yang kamu pilih, klaim terpenuhi.':'<b class="bad">Tidak sama.</b> Periksa kembali perhitungan.';}
+['a','b','x'].forEach(id=>document.getElementById(id).addEventListener('input',updateProof));updateProof();
+function updateDist(){let a=val('da'),x=val('dx'),b=val('db'),left=a*(x+b),right=a*x+a*b;[['dav',a],['dxv',x],['dbv',b]].forEach(([id,v])=>document.getElementById(id).textContent=v);let rect=document.getElementById('wholeRect');rect.style.width=(Math.min(440,(x+b)*35))+'px';rect.style.height=(Math.min(180,a*22+35))+'px';document.getElementById('wholeLabel').textContent=`tinggi ${a} • lebar ${x+b}`;document.getElementById('areaParts').textContent=`${a*x} + ${a*b} = ${right}`;document.getElementById('distEquation').textContent=`${a}(${x} + ${b}) = ${a}×${x} + ${a}×${b}`;document.getElementById('distFeedback').textContent=`Luas seluruhnya ${left}, dan jumlah luas kedua bagian ${right}. Nilainya sama.`;}
+['da','dx','db'].forEach(id=>document.getElementById(id).addEventListener('input',updateDist));updateDist();
+function updateWrong(){let x=val('wrongX'),l=2*(x+3),r=2*x+3;document.getElementById('wrongXV').textContent=x;document.getElementById('wrongLeft').textContent=l;document.getElementById('wrongRight').textContent=r;document.getElementById('wrongFeedback').innerHTML=l!==r?`<b class="good">Pernyataan salah.</b> ${l} tidak sama dengan ${r}. Ini contoh penyangkal.`:'Pada nilai ini hasilnya sama. Coba nilai x lain untuk menemukan contoh penyangkal.';}
+document.getElementById('wrongX').addEventListener('input',updateWrong);updateWrong();
+const qs=[
+{q:'Pada bentuk 7x + 4, bilangan 7 disebut …',o:['Variabel','Koefisien','Konstanta','Pangkat'],a:1,e:'7 adalah koefisien karena menjadi pengali variabel x.'},
+{q:'Manakah pasangan suku yang sejenis?',o:['3x dan 3y','2x dan 5x','x dan x²','4 dan 4x'],a:1,e:'2x dan 5x memiliki variabel dan pangkat yang sama.'},
+{q:'Hasil penyederhanaan 4x + 6x adalah …',o:['10','10x','24x','2x'],a:1,e:'Jumlahkan koefisiennya: (4 + 6)x = 10x.'},
+{q:'Bentuk yang setara dengan 3(x + 2) adalah …',o:['3x + 2','3x + 6','x + 6','3x + 5'],a:1,e:'Kalikan 3 ke setiap suku: 3×x + 3×2 = 3x + 6.'},
+{q:'Mengapa 2(x + 3) = 2x + 3 merupakan pernyataan salah?',o:['Karena x tidak boleh dipakai','Karena 2 harus dikalikan ke semua suku dalam kurung','Karena tanda tambah salah','Karena 3 adalah variabel'],a:1,e:'Sifat distributif mengharuskan 2 dikalikan ke x dan juga ke 3.'}
+];
+let qi=0,selected=null,score=0,checked=false;
+function renderQ(){let q=qs[qi];selected=null;checked=false;document.getElementById('qCount').textContent=`Soal ${qi+1} dari ${qs.length}`;document.getElementById('progressBar').style.width=(qi/qs.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('options').innerHTML='';q.o.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>{if(checked)return;selected=i;document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');};document.getElementById('options').appendChild(b)});document.getElementById('quizFeedback').textContent='Pilih jawaban terlebih dahulu.';document.getElementById('checkBtn').disabled=false;document.getElementById('nextBtn').disabled=true;document.getElementById('nextBtn').textContent=qi===qs.length-1?'Lihat nilai akhir':'Soal berikutnya →';document.getElementById('finalScore').hidden=true;}
+document.getElementById('checkBtn').onclick=()=>{if(selected===null){document.getElementById('quizFeedback').textContent='Silakan pilih salah satu jawaban.';return}if(checked)return;checked=true;let q=qs[qi],opts=[...document.querySelectorAll('.option')];opts[q.a].classList.add('correct');if(selected===q.a){score++;document.getElementById('quizFeedback').innerHTML='<b class="good">Benar!</b> '+q.e}else{opts[selected].classList.add('wrong');document.getElementById('quizFeedback').innerHTML='<b class="bad">Belum tepat.</b> '+q.e}document.getElementById('checkBtn').disabled=true;document.getElementById('nextBtn').disabled=false;};
+document.getElementById('nextBtn').onclick=()=>{if(qi<qs.length-1){qi++;renderQ()}else{document.getElementById('question').textContent='Evaluasi selesai!';document.getElementById('options').innerHTML='';document.getElementById('quizFeedback').textContent='Kamu telah menyelesaikan semua soal.';document.getElementById('progressBar').style.width='100%';document.getElementById('checkBtn').disabled=true;document.getElementById('nextBtn').disabled=true;let f=document.getElementById('finalScore');f.hidden=false;f.innerHTML=`<h3>Skor akhir: ${score*20}/100</h3>Kamu menjawab benar ${score} dari ${qs.length} soal. ${score>=4?'Bagus! Terus pertahankan pemahamanmu.':'Ayo pelajari kembali materi, lalu coba lagi.'}`;}};
+renderQ();
+</script>
+</body></html>
